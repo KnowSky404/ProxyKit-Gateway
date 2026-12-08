@@ -41,7 +41,7 @@ bunx --no-install cf deploy --dry-run
 
 `bun run typecheck` 先通过 `cf workers types` 生成 `.cloudflare/types/index.d.ts`，无需手写或提交生成类型。构建和测试均从 `cloudflare.config.ts` 读取配置；Wrangler 仅为 cf 和官方测试工具的内部依赖，不作为命令入口。
 
-部署前完成独立 worktree、验证、本地 Codex 审查、PR、自动审查与 CI，以及 rebase 合并。核对实际账号、Worker 不存在、Secrets 内容有效、workers.dev 无额外缓存后，首次部署：
+部署前完成独立 worktree、验证，并完成 [仓库审查与合并流程](../AGENTS.md#开发审查与合并流程)。核对实际账号、Worker 不存在、Secrets 内容有效、workers.dev 无额外缓存后，首次部署：
 
 ```sh
 bunx --no-install cf deploy --secrets-file .cloudflare/private/runtime.json
