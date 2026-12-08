@@ -20,11 +20,11 @@
 
 - Cloudflare 操作统一使用 `cf` CLI，优先复用用户已全局安装的命令和已有认证；先用 `cf --version`、`cf auth whoami` 确认版本、身份与账号。没有实际认证故障时不得重新登录或创建凭据。此项目的明确选择覆盖“存在 Wrangler 配置就继续使用 Wrangler”的通用规则。
 - 不再以 Wrangler 作为项目开发、构建、部署、类型生成或 CI 的执行入口。先检查当前 cf 的帮助、schema 和官方文档，不凭记忆翻译命令；不支持的能力须明确报告并寻找 cf 支持的方案，不能默默退回 Wrangler。
-- 当前遗留的 wrangler.jsonc、package scripts、测试配置、生成类型和 CI/CD 文档尚需迁移。部署前先按官方迁移指南执行 `cf migrate --dry-run`、审查映射，再迁移并处理全部 TODO；统一为 cloudflare.config.ts，更新全部调用方、测试、类型生成、CI 和文档。不得在未迁移时直接 cf deploy，或让新旧配置同时充当部署真相源。工具内部的传递依赖不等于允许直接执行 Wrangler 命令。
+- 部署配置以 `cloudflare.config.ts` 为准。`wrangler.config.ts` 提供本地开发设置。
 - 部署授权以用户当前指令为准：用户已经允许本次后续部署，可以复用现有 cf 认证，无需再次申请“首次部署”授权。部署前仍须完成迁移、验证与既定审查流程，核对账号、Worker、路由和运行时 Secrets；缺失配置时明确报告，不能使用示例凭据上线、覆盖无关服务或扩张 Token 权限。运行时 Secret 与 Actions 部署身份独立管理。
 - GitHub 操作用认证 gh（先 gh auth status），Git 本地操作与传输仍使用 git。PR/issue 正文写入临时文件并使用 --body-file，不将 Markdown 内联 shell。
-- 使用 TypeScript strict、Workers 原生 API、Bun 锁文件及固定依赖/Actions SHA。绑定及运行时类型使用官方工具生成，不手工修改生成文件；不引入不必要的 Node 兼容标志或运行时依赖。
-- 执行与变更相匹配的格式、类型、单元/集成、安全回归及 cf 构建检查，保留 CI 必需检查，运行依赖安全审计。迁移期间不得为通过检查而削弱验证或执行已禁用的 Wrangler 入口；纯约束/文档修改可采用内容、格式和差异检查，完整 CI 仍须通过。新增非平凡逻辑须有回归测试。
+- 使用 Workers 原生 API。新增 Actions 固定 SHA。绑定及运行时类型使用官方工具生成，不手工修改生成文件；不引入不必要的 Node 兼容标志或运行时依赖。
+- 执行与变更相匹配的格式、类型、单元/集成、安全回归及 cf 构建检查，保留 CI 必需检查，运行依赖安全审计。纯约束/文档修改可采用内容、格式和差异检查，完整 CI 仍须通过。新增非平凡逻辑须有回归测试。
 
 ## 私人内容与安全边界
 
